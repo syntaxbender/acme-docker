@@ -6,5 +6,7 @@ LABEL org.opencontainers.image.title="acme-dns" \
       org.opencontainers.image.licenses="MIT"
 
 COPY LICENSE.acme-dns /usr/share/licenses/acme-dns/LICENSE
+COPY --chmod=0755 entrypoint.sh /usr/local/bin/acme-dns-entrypoint
 
+ENTRYPOINT ["/usr/local/bin/acme-dns-entrypoint"]
 EXPOSE 8080/tcp

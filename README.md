@@ -10,4 +10,17 @@
 Image=ghcr.io/syntaxbender/acme-docker:latest
 ```
 
-acme-dns, yapılandırmasını `/etc/acme-dns/config.cfg` dosyasından okur. SQLite verisi için `/var/lib/acme-dns` dizini kullanılır. DNS portu konteyner içinde `53/tcp` ve `53/udp`, HTTP API portu ise `[api]` altında `port = "8080"` olarak tanımlanır. [Upstream yapılandırma referansı](https://github.com/acme-dns/acme-dns/blob/v2.0.2/config.cfg)
+Yeni kurulumlarda bu üç ortam değişkenini Quadlet'in okuduğu
+`~/containers/acme-dns/acme-dns.env` dosyasına yaz:
+
+```dotenv
+ACME_DNS_DOMAIN=auth.example.com
+ACME_DNS_NSNAME=ns-acme.example.com
+ACME_DNS_NSADMIN=postmaster.example.com
+```
+
+Başlangıç betiği yapılandırmayı konteynerin yazılabilir `/tmp` dizininde
+oluşturur. Var olan bir `/etc/acme-dns/config.cfg` dosyasıyla çalışmak için
+üç değişkeni de boş bırak. SQLite verisini `/var/lib/acme-dns` dizinine bağlanan
+kalıcı hacimde tut. DNS içeride `53/tcp` ve `53/udp`, HTTP API ise `8080/tcp`
+kullanır. [Upstream yapılandırma referansı](https://github.com/acme-dns/acme-dns/blob/v2.0.2/config.cfg)
